@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src 'self'" />
+<title>TubeGrab — Save videos from YouTube &amp; Instagram</title>
+<link rel="stylesheet" href="../renderer/tokens.css" />
+<link rel="stylesheet" href="../renderer/app.css" />
+</head>
+<body>
+<div class="shell">
+
+  <!-- ============ SIDE RAIL ============ -->
+  <aside class="rail">
+    <div class="brand">
+      <div class="brand__logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand__name">TubeGrab</div>
+        <div class="brand__sub">YouTube · Instagram · Shorts</div>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <div class="nav__label">Workspace</div>
+      <button class="nav__item" data-view="downloader" aria-current="page">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg>
+        Download
+      </button>
+      <button class="nav__item" data-view="queue">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Downloads <span class="count" id="navQueueCount">0</span>
+      </button>
+      <button class="nav__item" data-view="library">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        My files <span class="count" id="navLibCount">0</span>
+      </button>
+      <div class="nav__label" style="margin-top:var(--sp-4)">App</div>
+      <button class="nav__item" data-view="settings">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.5-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.6a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z"/></svg>
+        Settings
+      </button>
+    </nav>
+
+    <div class="rail__foot">
+      <div class="storage">
+        <div class="storage__row"><span>Save folder</span><span id="storageCount">—</span></div>
+        <div class="storage__path" id="storageDir">—</div>
+        <div class="bar"><div class="bar__fill" style="width:0%" id="storageBar"></div></div>
+        <div class="storage__free" id="storageFree">—</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+
+    <!-- ---------- VIEW: DOWNLOADER ---------- -->
+    <section id="view-downloader">
+      <div class="topbar">
+        <div>
+          <h1>Download a video</h1>
+          <p>Paste a link from YouTube or Instagram, pick a quality, and it saves to your folder.</p>
+        </div>
+        <div class="pill" id="enginePill"><span class="dot" id="engineDot"></span> <span id="engineText">Checking engine…</span></div>
+      </div>
+
+      <div class="tg-card hero">
+        <div class="grab">
+          <div class="grab__field">
+            <input class="tg-input" type="text" id="urlInput" spellcheck="false"
+                   placeholder="Paste a link — youtube.com/watch?v=… or instagram.com/reel/…" />
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+          </div>
+          <button class="tg-btn tg-btn--primary" id="fetchBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+            Load video
+          </button>
+        </div>
+        <div class="sites">
+          <span class="sites__lead">Works with</span>
+          <span class="site">YouTube</span>
+          <span class="site">Shorts</span>
+          <span class="site">Instagram Reels</span>
+          <span class="site">TikTok</span>
+          <span class="site">X</span>
+          <span class="site">Facebook</span>
+          <span class="site">Reddit</span>
+          <span class="site">Vimeo</span>
+          <span class="site">Dailymotion</span>
+          <span class="site">Twitch</span>
+          <span class="site">SoundCloud</span>
+          <span class="site">Aparat</span>
+          <span class="site">Pinterest</span>
+          <span class="site">LinkedIn</span>
+          <span class="site">Bilibili</span>
+          <span class="site">TED</span>
+          <span class="site">Archive.org</span>
+        </div>
+        <div class="sites__note">…and any other site yt-dlp supports — paste any video link and it will try. (YouTube &amp; Instagram use the local PO-token helper when it is on in Settings → Engine.)</div>
+        <div class="hint">
+          Press <kbd>Enter</kbd> to load. Private Instagram posts need a one-time sign-in — <a href="#" id="hintSignIn">set that up here</a>.
+        </div>
+      </div>
+
+      <!-- Empty state -->
+      <section class="sec" id="emptyState">
+        <div class="tg-card emptycard">
+          <div class="empty">
+            <div class="empty__art">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+            </div>
+            <p>Nothing loaded yet</p>
+            <span>Copy a video link, paste it in the box above, then press <b>Load video</b>.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Loading state -->
+      <section class="sec hidden" id="loadingState">
+        <div class="tg-card">
+          <div class="loadingrow">
+            <div class="spinner"></div>
+            <div>
+              <strong>Reading the video…</strong>
+              <span>Getting the title, length and available qualities.</span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:140px 1fr;gap:var(--sp-4);align-items:center;margin-top:var(--sp-4)">
+            <div class="sk" style="aspect-ratio:16/9"></div>
+            <div style="display:flex;flex-direction:column;gap:var(--sp-2)">
+              <div class="sk" style="height:14px;width:88%"></div>
+              <div class="sk" style="height:11px;width:56%"></div>
+              <div class="sk" style="height:11px;width:70%"></div>
+            </div>
+          </div>
+          <div class="empty"><span>Reading formats from yt-dlp…</span></div>
+        </div>
+      </section>
+
+      <!-- Error state -->
+      <section class="sec hidden" id="errorState">
+        <div class="tg-card">
+          <div class="alert alert--err">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.2" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+            <div>
+              <strong id="errTitle">That link didn't work</strong>
+              <span id="errBody">Check the link and try again.</span>
+            </div>
+            <button class="alert__x" id="errClose" title="Dismiss">✕</button>
+          </div>
+          <div class="row" style="margin-top:var(--sp-3)">
+            <button class="tg-btn tg-btn--ghost" id="retryFetch">Try again</button>
+            <button class="tg-btn tg-btn--ghost" id="errSignIn">Sign in to the site</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Result -->
+      <section class="sec hidden" id="resultState">
+        <div class="sec__head">
+          <div class="sec__title">Ready to save — pick a quality, then download</div>
+          <div class="sec__note" id="resultNote">—</div>
+        </div>
+        <div class="tg-card result">
+          <div class="thumb" id="resThumb">
+            <span class="thumb__badge" id="resBadge">HD</span>
+            <div class="thumb__play">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <span class="thumb__time" id="resTime">0:00</span>
+          </div>
+          <div class="meta">
+            <div class="meta__top">
+              <span class="src" id="resSite">YouTube</span>
+              <span class="meta__dot"></span>
+              <span id="resDuration">—</span>
+            </div>
+            <h3 id="resTitle">—</h3>
+            <div class="meta__sub">
+              <b id="resChannel">—</b><span>·</span><span id="resViews">—</span><span>·</span><span id="resDate">—</span>
+            </div>
+            <div class="pick__label">Choose quality</div>
+            <div class="fmt" id="fmtPicker"></div>
+
+            <div class="actions">
+              <button class="tg-btn tg-btn--primary" id="downloadBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+                <span id="downloadBtnLabel">Download</span>
+              </button>
+              <button class="tg-btn tg-btn--ghost" id="queueBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                Add to downloads
+              </button>
+              <button class="tg-btn tg-btn--ghost" id="openLinkBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+                Open original
+              </button>
+            </div>
+            <div class="sizehint" id="sizeHint"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ---------- VIEW: DOWNLOADS ---------- -->
+    <section id="view-queue" class="hidden">
+      <div class="topbar">
+        <div>
+          <h1>Downloads</h1>
+          <p>Everything in progress or finished, with speed and time left.</p>
+        </div>
+        <button class="tg-btn tg-btn--ghost" id="clearFinished" style="margin-left:auto">Clear finished</button>
+      </div>
+      <section class="sec" style="margin-top:0">
+        <div class="tg-card queue" id="queueList"></div>
+      </section>
+    </section>
+
+    <!-- ---------- VIEW: LIBRARY ---------- -->
+    <section id="view-library" class="hidden">
+      <div class="topbar">
+        <div>
+          <h1>My files</h1>
+          <p>Videos already saved to your folder.</p>
+        </div>
+        <button class="tg-btn tg-btn--ghost" id="openFolderBtn" style="margin-left:auto">Open folder</button>
+      </div>
+      <section class="sec" style="margin-top:0">
+        <div class="lgrid" id="libGrid"></div>
+      </section>
+    </section>
+
+    <!-- ---------- VIEW: SETTINGS ---------- -->
+    <section id="view-settings" class="hidden">
+      <div class="topbar">
+        <div>
+          <h1>Settings</h1>
+          <p>Where files go, how big they can be, and which accounts to use.</p>
+        </div>
+      </div>
+
+      <section class="sec" style="margin-top:0">
+        <div class="sec__head">
+          <div class="sec__title">Account</div>
+          <div class="sec__note">Required for Instagram and private posts</div>
+        </div>
+        <div class="tg-card form">
+          <div class="authrow">
+            <div class="authrow__txt">
+              <strong id="authTitle">Not signed in</strong>
+              <span id="authState">Instagram blocks downloads without a login. Sign in once here and it keeps working.</span>
+            </div>
+            <span class="qstate s-done hidden" id="authBadge">● Signed in</span>
+          </div>
+          <div class="row">
+            <button class="tg-btn tg-btn--primary" data-signin="instagram">Sign in to Instagram</button>
+            <button class="tg-btn tg-btn--ghost" data-signin="youtube">Sign in to YouTube</button>
+            <button class="tg-btn tg-btn--ghost" id="signOut">Sign out</button>
+          </div>
+          <small>A small window opens and you log in normally. The app only keeps the login cookies — your password is never stored and your own browser is untouched.</small>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec__head"><div class="sec__title">Where files go</div></div>
+        <div class="tg-card form">
+          <div class="field">
+            <label for="setDir">Save folder</label>
+            <div class="row">
+              <input class="tg-input" type="text" id="setDir" spellcheck="false" />
+              <button class="tg-btn tg-btn--ghost" id="browseDir">Browse…</button>
+            </div>
+            <small>Created automatically if it doesn't exist.</small>
+          </div>
+          <div class="field">
+            <label for="setTmpl">File name pattern</label>
+            <input class="tg-input" type="text" id="setTmpl" spellcheck="false" />
+            <small>Example: <code>%(title)s [%(id)s].%(ext)s</code> → <code>My video [dQw4w9WgXcQ].mp4</code></small>
+          </div>
+          <div class="field">
+            <label for="setConc">Download how many at once</label>
+            <select class="tg-input" id="setConc">
+              <option value="1">1 at a time (safest)</option>
+              <option value="2">2 at a time</option>
+              <option value="3">3 at a time</option>
+              <option value="4">4 at a time</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec__head"><div class="sec__title">File size</div><div class="sec__note">For sending on Telegram &amp; WhatsApp</div></div>
+        <div class="tg-card form">
+          <div class="field">
+            <label for="setMaxSize">Shrink big files down to</label>
+            <div class="row">
+              <input class="tg-input tg-input--num" type="number" id="setMaxSize" min="1" max="500" step="1" />
+              <span class="unit">MB</span>
+            </div>
+            <div class="field__warn hidden" id="setMaxSizeWarn"></div>
+            <small>Any video bigger than this is re-compressed automatically. Allowed: <b>1–500 MB</b>. Try <b>45</b> for Telegram.</small>
+          </div>
+          <label class="chk">
+            <input type="checkbox" id="setKeepOriginal" />
+            <span>Also keep the original big file</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec__head"><div class="sec__title">Engine</div><div class="sec__note">yt-dlp + ffmpeg</div></div>
+        <div class="tg-card form">
+          <div class="kv"><span>yt-dlp</span><code id="engYtdlp">—</code></div>
+          <div class="kv"><span>Version</span><code id="engVer">—</code></div>
+          <div class="kv"><span>ffmpeg</span><code id="engFfmpeg">—</code></div>
+          <div class="kv"><span>Save folder</span><code id="engDir">—</code></div>
+          <label class="chk">
+            <input type="checkbox" id="setPotServer" checked />
+            <span>Use the PO-token helper for YouTube / Instagram (fixes “confirm you’re not a bot”)</span>
+          </label>
+          <small>Starts the local bgutil server on 127.0.0.1:4416 when the app opens and passes it to yt-dlp. Turn it off only if YouTube works without it.</small>
+          <div class="row">
+            <button class="tg-btn tg-btn--ghost" id="engineRefresh">Check again</button>
+            <button class="tg-btn tg-btn--primary" id="engineUpdate">Update downloader</button>
+          </div>
+          <label class="chk">
+            <input type="checkbox" id="setThumb" />
+            <span>Add thumbnail and title inside the file</span>
+          </label>
+        </div>
+      </section>
+    </section>
+
+  </main>
+</div>
+<div id="toasts"></div>
+<script src="stub.js"></script>
+<script src="../renderer/app.js"></script>
+<script src="drive.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+# Secrets — never commit these
+.env
+cookies.txt
+
+# Logs and runtime state
+*.log
+*.lock
+bot_settings.json
+
+# Dependencies and build output
+node_modules/
+dist/
+
+# Python
+__pycache__/
+*.pyc
+
+# Local downloads
+Downloads
+
+# OS junk
+Thumbs.db
+.DS_Store
+
+
+# Binaries and unpacked build output (fetched at build time, never committed)
+bin/
+win-unpacked/
+
+# Local bot config (token lives only on the user's own computer)
+bot-config.json
+
+# Backups and archives
+*.bak
+*.tgz
+*.zip
+*.tar.gz
+
+# Vendored helper server deps (npm install in pot/.../server)
+pot/**/node_modules

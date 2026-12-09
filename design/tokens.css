@@ -1,0 +1,170 @@
+/* ============================================================
+   TubeGrab — Design Tokens
+   v1.1.4 — "Paper, Ink & Violet" (restored 2026-12-03)
+   Palette:
+   #F6F4EF warm paper = app background
+   #FFFFFF white       = MAIN surface — cards
+   #EFEBE3 warm stone = secondary panels, inputs inside cards
+   #E4DED3 warm stone = tracks, chips, deeper fills
+   #1B1917 warm ink   = side rail, text
+   #5A45D6 violet     = brand: primary buttons, active nav, progress
+   #7C68E8 light violet = hover, light accent
+   #2E2360 deep violet = gradient end, primary hover
+   #F5F2EB warm white = text on the dark rail
+   Contrast: #1B1917 on #F6F4EF ~15.5:1, #FFFFFF on #5A45D6 ~6.5:1,
+   #F5F2EB on #1B1917 ~15:1.
+   ============================================================ */
+
+:root {
+  /* ---- Color: warm paper background, white cards ---- */
+  --bg:            #F6F4EF;   /* main app background — warm paper */
+  --surface-1:     #FFFFFF;   /* MAIN surface — cards */
+  --surface-2:     #EFEBE3;   /* secondary panels, inputs, hover */
+  --surface-3:     #E4DED3;   /* tracks, chips, deeper fills */
+  --overlay:       rgba(27, 25, 23, 0.6);
+
+  /* ---- Palette aliases ---- */
+  --navy:          #1B1917;   /* side rail — warm ink */
+  --teal:          #5A45D6;
+  --teal-soft:     #7C68E8;
+  --paper:         #F6F4EF;
+  --ink:           #1B1917;
+  --ink-2:         rgba(27, 25, 23, 0.78);
+  --ink-3:         rgba(27, 25, 23, 0.65);
+
+  /* ---- Color: brand ---- */
+  --brand-500:     #5A45D6;
+  --brand-600:     #2E2360;   /* primary button hover */
+  --brand-400:     #7C68E8;
+  --brand-soft:    rgba(90, 69, 214, 0.12);
+
+  --accent-500:    #5A45D6;   /* progress / links / focus */
+  --accent-400:    #7C68E8;   /* light accent */
+  --accent-soft:   rgba(90, 69, 214, 0.12);
+
+  /* ---- Color: text (warm ink on paper) ---- */
+  --text-1:        #1B1917;   /* headings / main text */
+  --text-2:        rgba(27, 25, 23, 0.78);   /* body */
+  --text-3:        rgba(27, 25, 23, 0.65);   /* muted */
+  --text-inv:      #F5F2EB;
+
+  /* ---- Color: status (soft, not neon) ---- */
+  --success:       #2E7D5B;
+  --warning:       #9A6B1F;
+  --danger:        #B4453A;
+  --border:        rgba(27, 25, 23, 0.12);
+  --border-strong: rgba(27, 25, 23, 0.28);
+
+  /* ---- Type scale — larger, easier to read ---- */
+  --font-ui:       "Segoe UI", Tahoma, "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --font-mono:     "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+
+  --fs-xs:   12px;
+  --fs-sm:   14px;
+  --fs-md:   16px;
+  --fs-lg:   19px;
+  --fs-xl:   25px;
+  --fs-2xl:  33px;
+  --fs-3xl:  44px;
+
+  --lh-tight: 1.25;
+  --lh-body:  1.6;
+
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semi:    600;
+  --fw-bold:    700;
+
+  /* ---- Spacing (4pt grid) ---- */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-5:  20px;
+  --sp-6:  24px;
+  --sp-8:  32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+
+  /* ---- Radius (flatter, minimal) ---- */
+  --r-sm:  6px;
+  --r-md:  10px;
+  --r-lg:  14px;
+  --r-xl:  18px;
+  --r-full: 999px;
+
+  /* ---- Elevation (light, soft) ---- */
+  --shadow-1: 0 1px 2px rgba(27, 25, 23, 0.08), 0 1px 3px rgba(27, 25, 23, 0.06);
+  --shadow-2: 0 4px 16px rgba(27, 25, 23, 0.12);
+  --shadow-3: 0 8px 24px rgba(27, 25, 23, 0.16);
+  --glow-brand: 0 0 0 3px rgba(90, 69, 214, 0.30);
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-slow: 420ms;
+
+  /* ---- Layout ---- */
+  --shell-max: 1080px;
+  --rail-w: 232px;
+}
+
+/* ---- Buttons / inputs on the PAPER background ---- */
+.tg-btn {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  height: 44px; padding: 0 var(--sp-5);
+  border: 1px solid transparent; border-radius: var(--r-md);
+  font: var(--fw-semi) var(--fs-md)/1 var(--font-ui);
+  cursor: pointer; transition: all var(--dur-fast) var(--ease);
+}
+/* Primary: #5A45D6 button, white text (~6.5:1). */
+.tg-btn--primary { background: #5A45D6; color: #FFFFFF; }
+.tg-btn--primary:hover { background: #2E2360; }
+.tg-btn--ghost { background: transparent; color: var(--text-1); border-color: var(--border-strong); }
+.tg-btn--ghost:hover { background: rgba(27, 25, 23, 0.06); }
+
+.tg-input {
+  width: 100%; height: 52px; padding: 0 var(--sp-4);
+  background: #FFFFFF; color: #1B1917;
+  border: 1px solid rgba(27, 25, 23, 0.18); border-radius: var(--r-md);
+  font: var(--fw-regular) var(--fs-md)/1.6 var(--font-ui);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.tg-input::placeholder { color: rgba(27, 25, 23, 0.45); }
+.tg-input:focus { outline: none; border-color: var(--brand-400); box-shadow: var(--glow-brand); }
+
+/* ---- CARD: white #FFFFFF on paper #F6F4EF, ink text ---- */
+.tg-card {
+  background: #FFFFFF;
+  color: #1B1917;
+  border: 1px solid rgba(27, 25, 23, 0.12);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+  --text-1: #1B1917;
+  --text-2: rgba(27, 25, 23, 0.78);
+  --text-3: rgba(27, 25, 23, 0.65);
+  --surface-1: #EFEBE3;   /* fills inside a card: chips, options */
+  --surface-2: #EFEBE3;
+  --surface-3: #E4DED3;   /* tracks inside a card */
+  --border: rgba(27, 25, 23, 0.12);
+  --border-strong: rgba(27, 25, 23, 0.28);
+  --accent-500: #5A45D6;  /* links / pct text inside a card */
+  --accent-soft: rgba(90, 69, 214, 0.12);
+  --brand-soft: rgba(90, 69, 214, 0.12);
+  --success: #2E7D5B;
+  --warning: #9A6B1F;
+  --danger: #B4453A;
+}
+/* Ghost button inside a card: stone fill, ink text. */
+.tg-card .tg-btn--ghost { background: #EFEBE3; color: #1B1917; border-color: rgba(27, 25, 23, 0.18); }
+.tg-card .tg-btn--ghost:hover { background: #E4DED3; }
+/* Inputs inside a card: white fill, ink text. */
+.tg-card .tg-input { background: #FFFFFF; color: #1B1917; border-color: rgba(27, 25, 23, 0.18); }
+.tg-card .tg-input::placeholder { color: rgba(27, 25, 23, 0.45); }
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TubeGrab — Design Mockup</title>
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text-1);
+    font-family: var(--font-ui);
+    font-size: var(--fs-md);
+    line-height: var(--lh-body);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; background: none; }
+
+  /* ================= Shell ================= */
+  .shell { position: relative; z-index: 1; display: grid; grid-template-columns: var(--rail-w) 1fr; min-height: 100vh; }
+
+  /* ---- Side rail ---- */
+  .rail {
+    border-right: 1px solid var(--border);
+    background: #1B1917;
+    padding: var(--sp-6) var(--sp-4);
+    display: flex; flex-direction: column; gap: var(--sp-8);
+  }
+  .brand { display: flex; align-items: center; gap: var(--sp-3); padding: 0 var(--sp-2); }
+  .brand__logo {
+    width: 36px; height: 36px; border-radius: var(--r-md); flex: none;
+    background: #5A45D6;
+    display: grid; place-items: center; box-shadow: none;
+  }
+  .brand__logo svg { width: 19px; height: 19px; }
+  .brand__name { font-size: var(--fs-lg); font-weight: var(--fw-bold); letter-spacing: -.01em; }
+  .brand__sub { font-size: var(--fs-xs); color: var(--text-3); letter-spacing: .06em; text-transform: uppercase; }
+
+  .nav { display: flex; flex-direction: column; gap: var(--sp-1); }
+  .nav__label { font-size: var(--fs-xs); color: var(--text-3); text-transform: uppercase; letter-spacing: .09em; padding: 0 var(--sp-2) var(--sp-2); }
+  .nav__item {
+    display: flex; align-items: center; gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-3); border-radius: var(--r-md);
+    color: var(--text-2); font-size: var(--fs-sm); font-weight: var(--fw-medium);
+    cursor: pointer; transition: all var(--dur-fast) var(--ease);
+    border: 1px solid transparent;
+  }
+  .nav__item:hover { background: var(--surface-2); color: var(--text-1); }
+  .nav__item[aria-current="page"] { background: #5A45D6; color: #FFFFFF; border-color: #5A45D6; }
+  .nav__item .ico { width: 17px; height: 17px; flex: none; opacity: .9; }
+  .nav__item .count { margin-left: auto; font-size: var(--fs-xs); color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+  .rail__foot { margin-top: auto; display: flex; flex-direction: column; gap: var(--sp-3); }
+  .storage { padding: var(--sp-3); border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--border); }
+  .storage__row { display: flex; justify-content: space-between; font-size: var(--fs-xs); color: var(--text-3); margin-bottom: var(--sp-2); }
+  .bar { height: 5px; border-radius: var(--r-full); background: var(--surface-3); overflow: hidden; }
+  .bar__fill { height: 100%; border-radius: var(--r-full); background: linear-gradient(90deg, var(--accent-500), var(--brand-400)); }
+
+  /* ---- Main ---- */
+  .main { padding: var(--sp-8) var(--sp-10) var(--sp-16); max-width: var(--shell-max); width: 100%; }
+  .topbar { display: flex; align-items: center; gap: var(--sp-4); margin-bottom: var(--sp-8); }
+  .topbar h1 { margin: 0; font-size: var(--fs-2xl); font-weight: var(--fw-bold); letter-spacing: -.02em; }
+  .topbar p { margin: 2px 0 0; color: var(--text-3); font-size: var(--fs-sm); }
+  .pill {
+    margin-left: auto; display: inline-flex; align-items: center; gap: var(--sp-2);
+    padding: 6px var(--sp-3); border-radius: var(--r-full);
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-size: var(--fs-xs); color: var(--text-2);
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 3px rgba(46,125,91,.16); }
+
+  /* ---- Grab bar ---- */
+  .grab { padding: var(--sp-5); display: flex; gap: var(--sp-3); align-items: center; }
+  .grab__field { position: relative; flex: 1; }
+  .grab__field .ico {
+    position: absolute; left: var(--sp-4); top: 50%; transform: translateY(-50%);
+    width: 18px; height: 18px; color: var(--text-3); pointer-events: none;
+  }
+  .grab__field .tg-input { padding-left: 46px; }
+  .grab__field .tg-input:focus ~ .ico { color: var(--brand-400); }
+  .grab .tg-btn { height: 52px; flex: none; }
+
+  .hint { display: flex; gap: var(--sp-2); align-items: center; margin-top: var(--sp-3); font-size: var(--fs-xs); color: var(--text-3); }
+  kbd {
+    font-family: var(--font-mono); font-size: 10px; padding: 2px 6px;
+    border-radius: 6px; background: var(--surface-3); border: 1px solid var(--border-strong); color: var(--text-2);
+  }
+
+  /* ---- Section heads ---- */
+  .sec { margin-top: var(--sp-10); }
+  .sec__head { display: flex; align-items: baseline; gap: var(--sp-3); margin-bottom: var(--sp-4); }
+  .sec__title { font-size: var(--fs-lg); font-weight: var(--fw-semi); letter-spacing: -.01em; }
+  .sec__note { font-size: var(--fs-xs); color: var(--text-3); }
+  .sec__action { margin-left: auto; font-size: var(--fs-sm); color: var(--accent-500); cursor: pointer; }
+
+  /* ================= Video result card ================= */
+  .result { display: grid; grid-template-columns: 340px 1fr; gap: var(--sp-6); padding: var(--sp-5); overflow: hidden; }
+  .thumb {
+    position: relative; border-radius: var(--r-md); overflow: hidden; aspect-ratio: 16/9;
+    background: linear-gradient(135deg, #5A45D6, #2E2360);
+    display: grid; place-items: center; border: 1px solid var(--border);
+  }
+  .thumb__play { width: 52px; height: 52px; border-radius: 50%; background: rgba(27,25,23,.75); display: grid; place-items: center; backdrop-filter: blur(4px); }
+  .thumb__time {
+    position: absolute; right: var(--sp-2); bottom: var(--sp-2);
+    background: rgba(27,25,23,.85); padding: 3px 7px; border-radius: 6px;
+    font: var(--fw-medium) var(--fs-xs)/1 var(--font-mono); color: #FFFFFF;
+  }
+  .thumb__badge {
+    position: absolute; left: var(--sp-2); top: var(--sp-2);
+    background: #5A45D6; color: #FFFFFF; padding: 3px 8px; border-radius: 6px;
+    font: var(--fw-bold) 10px/1.4 var(--font-ui); letter-spacing: .05em;
+  }
+  .meta { display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; }
+  .meta h3 { margin: 0; font-size: var(--fs-lg); font-weight: var(--fw-semi); line-height: var(--lh-tight); }
+  .meta__sub { display: flex; align-items: center; gap: var(--sp-3); font-size: var(--fs-sm); color: var(--text-3); flex-wrap: wrap; }
+  .meta__sub b { color: var(--text-2); font-weight: var(--fw-medium); }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px var(--sp-3);
+    border-radius: var(--r-full); background: var(--surface-3); border: 1px solid var(--border);
+    font-size: var(--fs-xs); color: var(--text-2);
+  }
+
+  /* ---- Format picker ---- */
+  .fmt { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-2); margin-top: var(--sp-1); }
+  .fmt__opt {
+    display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-3);
+    border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--border);
+    cursor: pointer; transition: all var(--dur-fast) var(--ease);
+  }
+  .fmt__opt:hover { border-color: var(--border-strong); }
+  .fmt__opt[data-selected="true"] { border-color: var(--brand-500); background: var(--brand-soft); }
+  .fmt__opt .radio {
+    width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--text-3); flex: none; position: relative;
+  }
+  .fmt__opt[data-selected="true"] .radio { border-color: var(--brand-500); }
+  .fmt__opt[data-selected="true"] .radio::after {
+    content: ""; position: absolute; inset: 2px; border-radius: 50%; background: var(--brand-500);
+  }
+  .fmt__txt { display: flex; flex-direction: column; line-height: 1.3; }
+  .fmt__k { font-size: var(--fs-sm); font-weight: var(--fw-semi); }
+  .fmt__v { font-size: var(--fs-xs); color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+  .actions { display: flex; gap: var(--sp-2); margin-top: auto; padding-top: var(--sp-3); }
+
+  /* ================= Queue ================= */
+  .queue { padding: var(--sp-2) var(--sp-5) var(--sp-3); }
+  .qrow { display: grid; grid-template-columns: 96px 1fr auto; gap: var(--sp-4); align-items: center; padding: var(--sp-4) 0; border-bottom: 1px solid var(--border); }
+  .qrow:last-child { border-bottom: none; }
+  .qthumb { aspect-ratio: 16/9; border-radius: var(--r-sm); background: linear-gradient(135deg, #5A45D6, #2E2360); border: 1px solid var(--border); }
+  .qbody { min-width: 0; }
+  .qbody h4 { margin: 0 0 4px; font-size: var(--fs-sm); font-weight: var(--fw-medium); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .qmeta { display: flex; gap: var(--sp-3); font-size: var(--fs-xs); color: var(--text-3); margin-bottom: var(--sp-2); font-variant-numeric: tabular-nums; }
+  .qstate {
+    display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); font-weight: var(--fw-medium);
+    padding: 3px 9px; border-radius: var(--r-full);
+  }
+  .s-dl   { background: var(--accent-soft); color: var(--accent-500); }
+  .s-done { background: rgba(46,125,91,.12); color: var(--success); }
+  .s-err  { background: rgba(180,69,58,.12); color: var(--danger); }
+  .s-wait { background: var(--surface-3); color: var(--text-3); }
+  .qactions { display: flex; gap: var(--sp-1); }
+  .iconbtn {
+    width: 32px; height: 32px; border-radius: var(--r-sm); display: grid; place-items: center;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2); cursor: pointer;
+    transition: all var(--dur-fast) var(--ease);
+  }
+  .iconbtn:hover { color: var(--text-1); border-color: var(--border-strong); }
+
+  /* progress inside a row */
+  .progress { display: flex; align-items: center; gap: var(--sp-3); }
+  .progress .bar { flex: 1; height: 6px; }
+  .progress .bar__fill { background: linear-gradient(90deg, var(--accent-500), var(--brand-400)); transition: width var(--dur-slow) var(--ease); }
+  .progress .pct { font: var(--fw-medium) var(--fs-xs)/1 var(--font-mono); color: var(--accent-500); width: 38px; text-align: right; }
+
+  /* ================= States gallery ================= */
+  .states { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-4); }
+  .st { padding: var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-3); }
+  .st__label { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .09em; color: var(--text-3); }
+  .empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--sp-2); padding: var(--sp-5) 0; }
+  .empty__art { width: 46px; height: 46px; border-radius: var(--r-md); background: var(--surface-3); display: grid; place-items: center; color: var(--text-3); }
+  .empty p { margin: 0; font-size: var(--fs-sm); color: var(--text-2); }
+  .empty span { font-size: var(--fs-xs); color: var(--text-3); }
+
+  .alert { display: flex; gap: var(--sp-3); padding: var(--sp-3); border-radius: var(--r-md); font-size: var(--fs-sm); }
+  .alert--err { background: rgba(180,69,58,.14); border: 1px solid rgba(180,69,58,.45); color: var(--text-1); }
+  .alert--err strong { color: var(--danger); display: block; margin-bottom: 2px; }
+  .alert__x { margin-left: auto; color: var(--text-3); cursor: pointer; }
+
+  .sk { border-radius: var(--r-sm); background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 37%, var(--surface-2) 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; }
+  @keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+
+  /* ================= Responsive ================= */
+  @media (max-width: 1000px) {
+    .shell { grid-template-columns: 1fr; }
+    .rail { flex-direction: row; align-items: center; gap: var(--sp-4); overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); padding: var(--sp-3) var(--sp-4); }
+    .nav { flex-direction: row; } .nav__label, .rail__foot, .brand__sub { display: none; }
+    .main { padding: var(--sp-6) var(--sp-5) var(--sp-12); }
+    .result { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    body { font-size: var(--fs-sm); }
+    .topbar h1 { font-size: var(--fs-xl); } .pill { display: none; }
+    .grab { flex-direction: column; } .grab .tg-btn { width: 100%; justify-content: center; }
+    .fmt, .states { grid-template-columns: 1fr; }
+    .qrow { grid-template-columns: 72px 1fr; } .qactions { grid-column: 2; }
+    .actions { flex-direction: column; } .actions .tg-btn { width: 100%; justify-content: center; }
+  }
+
+  /* ================= v1.1.4 — Paper, Ink & Violet (restored) =================
+     Ink rail | paper main | white cards | violet actions.
+     (Mirrors renderer/app.css so the mockup matches the app.) */
+  .rail { background: #1B1917; border-right: 1px solid #1B1917; color: #F5F2EB; }
+  .brand__name { color: #F5F2EB; }
+  .brand__logo { background: linear-gradient(135deg, #5A45D6, #2E2360); }
+  .brand__sub, .nav__label { color: rgba(245, 242, 235, 0.55); }
+  .nav__item { color: rgba(245, 242, 235, 0.78); }
+  .nav__item:hover { background: rgba(245, 242, 235, 0.08); color: #FFFFFF; }
+  .nav__item[aria-current="page"] { background: #5A45D6; color: #FFFFFF; border-color: #5A45D6; }
+  .nav__item .count { color: rgba(245, 242, 235, 0.55); }
+  .rail__foot .storage { background: #FFFFFF; border-color: rgba(27, 25, 23, 0.14); }
+  .storage__row { color: rgba(27, 25, 23, 0.75); }
+  .storage .bar { background: rgba(27, 25, 23, 0.18); }
+  .storage .bar__fill { background: #7C68E8; }
+  .thumb__time { color: #FFFFFF; }
+  .thumb__badge { background: #5A45D6; color: #FFFFFF; }
+  .sec__action, .progress .pct { color: #5A45D6; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ============ SIDE RAIL ============ -->
+  <aside class="rail">
+    <div class="brand">
+      <div class="brand__logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand__name">TubeGrab</div>
+        <div class="brand__sub">YouTube Downloader</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav__label">Workspace</div>
+      <div class="nav__item" aria-current="page">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg>
+        Downloader
+      </div>
+      <div class="nav__item">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Queue <span class="count">3</span>
+      </div>
+      <div class="nav__item">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        Library <span class="count">128</span>
+      </div>
+      <div class="nav__label" style="margin-top:var(--sp-4)">System</div>
+      <div class="nav__item">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.5-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.6a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z"/></svg>
+        Settings
+      </div>
+    </nav>
+
+    <div class="rail__foot">
+      <div class="storage">
+        <div class="storage__row"><span>Disk — D:\Media\TubeGrab</span><span>142 / 256 GB</span></div>
+        <div class="bar"><div class="bar__fill" style="width:55%"></div></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+
+    <div class="topbar">
+      <div>
+        <h1>Downloader</h1>
+        <p>Paste a link — pick a quality — it lands on your disk.</p>
+      </div>
+      <div class="pill"><span class="dot"></span> yt-dlp engine ready · v2026.11.23</div>
+    </div>
+
+    <!-- Grab bar -->
+    <div class="tg-card">
+      <div class="grab">
+        <div class="grab__field">
+          <input class="tg-input" type="text" placeholder="https://www.youtube.com/watch?v=…" value="https://www.youtube.com/watch?v=dQw4w9WgXcQ" />
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+        </div>
+        <button class="tg-btn tg-btn--primary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+          Fetch
+        </button>
+      </div>
+      <div class="hint" style="padding:0 var(--sp-5) var(--sp-5)">
+        Press <kbd>Ctrl</kbd><kbd>V</kbd> anywhere to paste · <kbd>Enter</kbd> to fetch · a playlist link grabs every video
+      </div>
+    </div>
+
+    <!-- Result -->
+    <section class="sec">
+      <div class="sec__head">
+        <div class="sec__title">Selected video</div>
+        <div class="sec__note">1 of 1 matched</div>
+      </div>
+      <div class="tg-card result">
+        <div class="thumb">
+          <span class="thumb__badge">HD 1080p</span>
+          <div class="thumb__play">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+          <span class="thumb__time">3:32</span>
+        </div>
+        <div class="meta">
+          <h3>How to Build a YouTube Downloader in an Afternoon</h3>
+          <div class="meta__sub">
+            <b>Dev Bytes</b><span>·</span><span>2.4M views</span><span>·</span><span>Mar 12, 2026</span>
+          </div>
+          <div class="meta__sub">
+            <span class="chip">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>
+              Available: 2160p · 1440p · 1080p · 720p · 480p
+            </span>
+          </div>
+
+          <div class="fmt">
+            <label class="fmt__opt" data-selected="true">
+              <span class="radio"></span>
+              <span class="fmt__txt"><span class="fmt__k">MP4 · 1080p</span><span class="fmt__v">H.264 + AAC · ~148 MB</span></span>
+            </label>
+            <label class="fmt__opt">
+              <span class="radio"></span>
+              <span class="fmt__txt"><span class="fmt__k">MP4 · 720p</span><span class="fmt__v">H.264 + AAC · ~82 MB</span></span>
+            </label>
+            <label class="fmt__opt">
+              <span class="radio"></span>
+              <span class="fmt__txt"><span class="fmt__k">MP4 · 4K</span><span class="fmt__v">AV1 + Opus · ~1.1 GB</span></span>
+            </label>
+            <label class="fmt__opt">
+              <span class="radio"></span>
+              <span class="fmt__txt"><span class="fmt__k">MP3 · Audio only</span><span class="fmt__v">320 kbps · ~8.4 MB</span></span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="tg-btn tg-btn--primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+              Download MP4
+            </button>
+            <button class="tg-btn tg-btn--ghost">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+              Add to queue
+            </button>
+            <button class="tg-btn tg-btn--ghost">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 11.4a2 2 0 0 0 2 1.6h8a2 2 0 0 0 2-1.6L21 7H6"/></svg>
+              Trim
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Queue -->
+    <section class="sec">
+      <div class="sec__head">
+        <div class="sec__title">Queue</div>
+        <div class="sec__note">2 active · 1 failed</div>
+        <div class="sec__action">Clear finished</div>
+      </div>
+      <div class="tg-card queue">
+        <div class="qrow">
+          <div class="qthumb"></div>
+          <div class="qbody">
+            <h4>How to Build a YouTube Downloader in an Afternoon</h4>
+            <div class="qmeta"><span>MP4 · 1080p</span><span>148 MB</span><span>2.1 MB/s</span><span>ETA 00:42</span></div>
+            <div class="progress">
+              <div class="bar"><div class="bar__fill" style="width:68%"></div></div>
+              <div class="pct">68%</div>
+            </div>
+          </div>
+          <div class="qactions">
+            <div class="iconbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></div>
+            <div class="iconbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
+          </div>
+        </div>
+
+        <div class="qrow">
+          <div class="qthumb"></div>
+          <div class="qbody">
+            <h4>Lo-fi Beats to Code To — 3 Hour Mix</h4>
+            <div class="qmeta"><span>MP3 · 320 kbps</span><span>8.4 MB</span><span>Converting audio…</span></div>
+            <div class="progress">
+              <div class="bar"><div class="bar__fill" style="width:92%"></div></div>
+              <div class="pct">92%</div>
+            </div>
+          </div>
+          <div class="qactions">
+            <div class="iconbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></div>
+            <div class="iconbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
+          </div>
+        </div>
+
+        <div class="qrow">
+          <div class="qthumb" style="opacity:.45"></div>
+          <div class="qbody">
+            <h4>Private / age-restricted video</h4>
+            <div class="qmeta"><span>MP4 · 720p</span><span>—</span></div>
+            <span class="qstate s-err">● Sign-in required — retry with cookies</span>
+          </div>
+          <div class="qactions">
+            <div class="iconbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div>
+            <div class="iconbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- States -->
+    <section class="sec">
+      <div class="sec__head">
+        <div class="sec__title">Edge states</div>
+        <div class="sec__note">empty · loading · error</div>
+      </div>
+      <div class="states">
+        <div class="tg-card st">
+          <div class="st__label">Empty — first run</div>
+          <div class="empty">
+            <div class="empty__art">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+            </div>
+            <p>No link yet</p>
+            <span>Paste a YouTube URL above and hit Fetch.</span>
+          </div>
+        </div>
+
+        <div class="tg-card st">
+          <div class="st__label">Loading — fetching metadata</div>
+          <div style="display:grid;grid-template-columns:120px 1fr;gap:var(--sp-4);align-items:center">
+            <div class="sk" style="aspect-ratio:16/9"></div>
+            <div style="display:flex;flex-direction:column;gap:var(--sp-2)">
+              <div class="sk" style="height:14px;width:88%"></div>
+              <div class="sk" style="height:11px;width:56%"></div>
+              <div class="sk" style="height:11px;width:70%"></div>
+            </div>
+          </div>
+          <div class="empty"><span>Reading formats from yt-dlp…</span></div>
+        </div>
+
+        <div class="tg-card st">
+          <div class="st__label">Error — bad link / blocked</div>
+          <div class="alert alert--err">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.2" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+            <div>
+              <strong>Couldn't fetch that video</strong>
+              The URL isn't a valid YouTube link, or the video is region-locked. Check the link and try again.
+            </div>
+            <span class="alert__x">✕</span>
+          </div>
+          <button class="tg-btn tg-btn--ghost" style="align-self:flex-start">Retry</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>

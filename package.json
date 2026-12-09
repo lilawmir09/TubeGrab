@@ -1,0 +1,122 @@
+{
+    "author":  "Product Studio",
+    "build":  {
+                  "appId":  "studio.product.tubegrab",
+                  "directories":  {
+                                      "buildResources":  "assets",
+                                      "output":  "dist"
+                                  },
+                  "extraResources":  [
+                                         {
+                                             "filter":  [
+                                                            "**/*"
+                                                        ],
+                                             "from":  "bin/",
+                                             "to":  "bin/"
+                                         },
+                                         {
+                                             "filter":  [
+                                                            "**/*"
+                                                        ],
+                                             "from":  "pot/bgutil-ytdlp-pot-provider-2.0.2/server",
+                                             "to":  "pot/server"
+                                         },
+                                         {
+                                             "filter":  [
+                                                            "**/*"
+                                                        ],
+                                             "from":  "pot/bgutil-ytdlp-pot-provider-2.0.2/server/node_modules",
+                                             "to":  "pot/server/node_modules"
+                                         },
+                                         {
+                                             "from":  "bot.py",
+                                             "to":  "bot/bot.py"
+                                         },
+                                         {
+                                             "from":  "tgdl.py",
+                                             "to":  "bot/tgdl.py"
+                                         },
+                                         {
+                                             "from":  "procutil.py",
+                                             "to":  "bot/procutil.py"
+                                         },
+                                         {
+                                             "from":  "watchdog.py",
+                                             "to":  "bot/watchdog.py"
+                                         },
+                                         {
+                                             "from":  "ensure_bot.py",
+                                             "to":  "bot/ensure_bot.py"
+                                         },
+                                         {
+                                             "from":  "ensure_pot.py",
+                                             "to":  "bot/ensure_pot.py"
+                                         },
+                                         {
+                                             "from":  "run_bot.cmd",
+                                             "to":  "bot/run_bot.cmd"
+                                         },
+                                         {
+                                             "from":  ".env.example",
+                                             "to":  "bot/.env.example"
+                                         }
+                                     ],
+                  "files":  [
+                                "main.js",
+                                "preload.js",
+                                "renderer/**/*",
+                                "design/**/*",
+                                "assets/**/*"
+                            ],
+                  "linux":  {
+                                "category":  "AudioVideo",
+                                "icon":  "assets/icon.png",
+                                "target":  [
+                                               "AppImage"
+                                           ]
+                            },
+                  "mac":  {
+                              "category":  "public.app-category.utilities",
+                              "icon":  "assets/icon-1024.png",
+                              "target":  [
+                                             "dmg"
+                                         ]
+                          },
+                  "nsis":  {
+                               "allowToChangeInstallationDirectory":  true,
+                               "createDesktopShortcut":  true,
+                               "installerIcon":  "assets/icon.ico",
+                               "oneClick":  false,
+                               "shortcutName":  "TubeGrab",
+                               "uninstallerIcon":  "assets/icon.ico"
+                           },
+                  "productName":  "TubeGrab",
+                  "win":  {
+                              "icon":  "assets/icon.ico",
+                              "target":  [
+                                             {
+                                                 "arch":  [
+                                                              "x64"
+                                                          ],
+                                                 "target":  "nsis"
+                                             }
+                                         ]
+                          }
+              },
+    "description":  "TubeGrab Ã¢â‚¬â€ a fast YouTube downloader desktop app (Electron + yt-dlp)",
+    "devDependencies":  {
+                            "electron":  "^33.0.0",
+                            "electron-builder":  "^26.0.0"
+                        },
+    "license":  "MIT",
+    "main":  "main.js",
+    "name":  "tubegrab",
+    "productName":  "TubeGrab",
+    "scripts":  {
+                    "dev":  "electron . --dev",
+                    "dist":  "electron-builder --win nsis",
+                    "pack":  "electron-builder --win nsis --dir",
+                    "start":  "electron ."
+                },
+    "version": "1.2.0"
+}
