@@ -18,7 +18,7 @@ It is powered by [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [ffmpeg](https:/
 
 ## Install (Windows)
 
-1. Go to the [Releases](../../releases) page and download `TubeGrab Setup 1.2.0.exe`.
+1. Go to the [Releases](../../releases) page and download `TubeGrab Setup 1.2.1.exe`.
 2. Run it and follow the installer (Next → Install). A TubeGrab icon appears on your desktop.
 3. Open TubeGrab. In **Settings**, choose your download folder and size cap.
 
@@ -116,7 +116,7 @@ To build the Windows installer, first put the engine binaries in place:
    npm run dist
    ```
 
-The installer lands in `dist/` (`TubeGrab Setup 1.2.0.exe`).
+The installer lands in `dist/` (`TubeGrab Setup 1.2.1.exe`).
 
 ## Security and privacy
 

@@ -1,3 +1,7 @@
+## 1.2.1 - 2026-12-09
+
+- The first navigation item is now "Home" with a home icon (was "Download"). The download functionality itself is unchanged — only the label and icon changed.
+
 ## 1.2.0 - 2026-12-09 (publish-ready)
 
 - Telegram bot is now per-user: Settings → Telegram bot lets each user paste their own @BotFather token (and bot link). The token is stored only in that user's userData (`bot-config.json`), validated (digits + colon + 35 chars), and the app can Start/Stop the bot (needs Python 3.12+). The app works fully with no bot configured. bot.py also reads the token from the app config, env var, or a local .env, and keeps its log/lock/settings in %APPDATA%\TubeGrab\bot when installed under Program Files (read-only).
