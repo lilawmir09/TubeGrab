@@ -18,11 +18,15 @@ It is powered by [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [ffmpeg](https:/
 
 ## Install (Windows)
 
-1. Go to the [Releases](../../releases) page and download `TubeGrab Setup 1.2.1.exe`.
+1. Go to the [Releases](../../releases) page and download `TubeGrab Setup 1.2.2.exe`.
 2. Run it and follow the installer (Next → Install). A TubeGrab icon appears on your desktop.
 3. Open TubeGrab. In **Settings**, choose your download folder and size cap.
 
 > **Windows SmartScreen:** the installer is not code-signed yet, so Windows may say "Windows protected your PC". Click **More info**, then **Run anyway**. This is expected until a signed release ships.
+
+## Updates
+
+TubeGrab has **no in-app updater** — it never checks for or downloads a new version by itself. When a new version is released, it appears on the [Releases](../../releases) page; download the new installer from there and run it. That page is also where release notes live.
 
 Python is **not** needed for the app itself. You only need **Python 3.12 or newer** if you want to run the Telegram bot (see below).
 
@@ -87,8 +91,8 @@ Change it in **Settings → Download folder**. Downloads already finished stay w
 **A big video came back smaller / lower quality than I picked.**
 Files over the size cap are compressed automatically so Telegram can send them. Raise the cap in **Settings** (or `/size` in the bot) — 0 turns compression off.
 
-**The "Update yt-dlp" button fails.**
-If TubeGrab is installed in `Program Files`, the updater needs write access there. Run TubeGrab once as administrator, or reinstall it to a folder you own.
+**How do I update TubeGrab?**
+TubeGrab does not update itself from inside the app. New versions are published on the [Releases](../../releases) page — download the latest `TubeGrab Setup x.y.z.exe` from there and run it over your existing install. Settings > Engine has a button that opens that page.
 
 **Nothing downloads and the queue shows an error.**
 Copy the exact error text — it usually says what went wrong (bad link, video removed, login needed). A bad or mistyped link gives a clear error instead of hanging.
@@ -116,7 +120,7 @@ To build the Windows installer, first put the engine binaries in place:
    npm run dist
    ```
 
-The installer lands in `dist/` (`TubeGrab Setup 1.2.1.exe`).
+The installer lands in `dist/` (`TubeGrab Setup 1.2.2.exe`).
 
 ## Security and privacy
 

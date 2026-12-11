@@ -664,11 +664,8 @@ $('engineRefresh').addEventListener('click', async () => {
   toast('Engine re-scanned.', 'ok');
 });
 
-$('engineUpdate').addEventListener('click', async () => {
-  toast('Updating yt-dlp…');
-  const res = await tg.engine.update();
-  toast(res.ok ? 'yt-dlp updated.' : 'Update failed — try again.', res.ok ? 'ok' : 'err');
-  await refreshEngine();
+$('releasesLink').addEventListener('click', () => {
+  tg.shell.openExternal('https://github.com/lilawmir09/TubeGrab/releases');
 });
 
 /* ---------------- boot ---------------- */

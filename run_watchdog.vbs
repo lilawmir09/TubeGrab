@@ -1,7 +1,8 @@
-' TubeGrab bot autostart — deep-launches the watchdog hidden at logon, so the
-' bot survives every session even when nobody is logged in to a shell.
-' run_watchdog.cmd now starts pythonw.exe (no console window), so a console
-' close can never kill the bot with 0xC000013A again.
+' TubeGrab bot autostart - deep-launches the watchdog hidden at logon.
+' Place this file (or a shortcut to it) in the Windows Startup folder;
+' it runs run_watchdog.cmd from its own folder, hidden, via pythonw.
 Set sh = CreateObject("WScript.Shell")
-sh.CurrentDirectory = "C:\Users\ASUS\Desktop\youtube-downloader"
-sh.Run """C:\Users\ASUS\Desktop\youtube-downloader\run_watchdog.cmd""", 0, False
+Set fso = CreateObject("Scripting.FileSystemObject")
+dir = fso.GetParentFolderName(WScript.ScriptFullName)
+sh.CurrentDirectory = dir
+sh.Run """" & dir & "\run_watchdog.cmd""", 0, False

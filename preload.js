@@ -8,8 +8,7 @@ contextBridge.exposeInMainWorld('tubegrab', {
   appInfo: () => invoke('app:info'),
   engine: {
     info: () => invoke('app:info'),
-    refresh: () => invoke('engine:refresh'),
-    update: () => invoke('engine:update')
+    refresh: () => invoke('engine:refresh')
   },
   settings: {
     get: () => invoke('settings:get'),

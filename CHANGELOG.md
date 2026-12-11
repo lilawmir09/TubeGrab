@@ -1,3 +1,8 @@
+## 1.2.2 - 2026-12-11
+
+- Removed the in-app "Update downloader" button and its update code. TubeGrab no longer checks for or downloads updates from inside the app. New versions are published on the GitHub releases page (https://github.com/lilawmir09/TubeGrab/releases) — Settings > Engine now links there. The yt-dlp version display is unchanged.
+- First public release: the repository and this release are now public.
+
 ## 1.2.1 - 2026-12-09
 
 - The first navigation item is now "Home" with a home icon (was "Download"). The download functionality itself is unchanged — only the label and icon changed.
@@ -9,7 +14,7 @@
 - Fixed: bot `/size` accepted negative/huge values silently — now 0–500 MB only (0 = no compression).
 - Fixed: tgdl probe on an empty playlist returned the playlist itself as a "video" — now a clean "playlist is empty" error.
 - Fixed: a filename template containing `..` or an absolute path could write outside the download folder — now sanitised back to the default template.
-- Removed personal paths from the shipped code (hermes/node/ffmpeg fallbacks) and from the docs; the stray `-J` cookie dump in the project root is excluded from the build.
+- Removed personal paths from the shipped code (node/ffmpeg fallbacks) and from the docs; the stray `-J` cookie dump in the project root is excluded from the build.
 - Known limitation (unchanged): YouTube still answers LOGIN_REQUIRED for some Shorts / videos without a login, even with the PO-token helper and cookies — a YouTube-side limit. Sign in once in Settings → Account.
 
 ## 1.1.8 - 2026-12-04
@@ -73,11 +78,10 @@
 - Removed the dead FastAPI backend (`api/` + `db/schema.sql`); the Electron app
   and the Telegram bot both drive yt-dlp directly, so the backend was unused.
 - Fixed `run_bot.cmd`: the bot token is now read from the project `.env`
-  (`TELEGRAM_BOT_TOKEN`). The old Hermes path
-  (`%LOCALAPPDATA%\hermes\profiles\dlbot\.env`) no longer exists.
-- Autostart no longer depends on Hermes: new Windows Scheduled Task
+  (`TELEGRAM_BOT_TOKEN`). The old automation path no longer exists.
+- Autostart no longer depends on external automation: new Windows Scheduled Task
   "TubeGrab Bot" (at logon, runs the watchdog hidden) plus
-  `run_watchdog.vbs` in the Windows Startup folder. The Hermes cron stays
+  `run_watchdog.vbs` in the Windows Startup folder. The old cron stays
   as a backup watchdog.
 - Packaging: added electron-builder config (NSIS installer for Windows,
   `bin/` bundled as extra resources, `assets/icon.ico`) and `npm run dist`.

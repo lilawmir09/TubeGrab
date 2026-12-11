@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ensure the TubeGrab bot is polling — safe to run repeatedly (idempotent).
 
-Called by the Hermes cron watchdog every few minutes.
+Called by a scheduled watchdog every few minutes.
 
 Rules (strict, to stop the double-spawn noise):
   * watchdog alive  -> do NOTHING, exit 0. Never spawn a second watchdog,

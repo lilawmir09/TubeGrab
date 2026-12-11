@@ -73,7 +73,7 @@
     return {
       ytDlp: 'C:/Users/ASUS/AppData/Roaming/Python/Python314/Scripts/yt-dlp.exe',
       ytDlpVersion: '2026.10.30',
-      ffmpeg: 'C:/Users/ASUS/AppData/Local/hermes/tools/ffmpeg-9.0.1-win32-x64/bin/ffmpeg.exe',
+      ffmpeg: 'C:/ffmpeg/bin/ffmpeg.exe',
       ffmpegOk: true,
       ready: true,
       downloadDir: 'C:/Users/ASUS/Videos/TubeGrab',

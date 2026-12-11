@@ -1350,14 +1350,8 @@ ipcMain.handle('shell:openExternal', (_e, url) => {
 });
 
 ipcMain.handle('engine:refresh', () => { YTDLP = ''; return engineInfo(); });
-ipcMain.handle('engine:update', () => new Promise((resolve) => {
-  const info = engineInfo();
-  if (!info.ready) return resolve({ ok: false, error: 'yt-dlp not found.' });
-  const child = spawnYtDlp(['-U'], () => {});
-  let out = '';
-  child.stdout.on('data', c => { out += c.toString(); });
-  child.on('close', (code) => resolve({ ok: code === 0, output: out.slice(0, 500) }));
-}));
+/* No in-app updater by design: new TubeGrab versions are published on the
+ * GitHub releases page, and users download them from there. */
 
 /* ------------------------------------------------------------------ *
  * Window
